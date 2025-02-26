@@ -1,0 +1,122 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+.welcome-text{
+ position: absolute;
+ top:30%;
+}
+
+.signup-button{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* General Styles */
+.login-page {
+  position: relative;
+  overflow: hidden;
+  background: #f5f5f5;;
+}
+
+/* Emoji Animations */
+.floating-emojis {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.emoji {
+  position: absolute;
+  font-size: 2rem;
+  animation: floatUp 4s linear infinite;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(100vh); opacity: 1; }
+  100% { transform: translateY(-10vh); opacity: 0; }
+}
+
+
+
+.left-section {
+  height: 100vh; /* Full viewport height */
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.image-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.login-image {
+  width: 100%;
+  height: 100vh; /* Full height */
+  object-fit: cover; /* Ensure it fills the space */
+  filter: brightness(40%); /* Dark gradient effect */
+}
+
+/* Overlay Text Centering */
+.overlay-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  color:white;
+  width: 80%;
+  font-size: 1rem;
+}
+.mobile-overlay-text{
+  display: none;
+
+}
+
+
+/* Sign Up Button */
+.signup-button {
+  margin-top: 20px;
+}
+
+/* Responsive Design */
+@media (max-width: 992px) { /* Tablets and smaller */
+  .left-section {
+    display: none;
+  }
+ 
+  .col-lg-6 {
+    width: 100%;
+  }
+  .mobile-overlay-text{
+    display: block;
+  }
+}
+
+@media (max-width: 768px) { /* Mobile Screens */
+  .title {
+    font-size: 1.8rem;
+  }
+
+  .subtitle {
+    font-size: 1rem;
+  }
+
+  .signup-title {
+    font-size: 1.5rem;
+  }
+
+  .emoji {
+    font-size: 1.5rem; /* Smaller emojis on mobile */
+  }
+}

@@ -1,0 +1,33 @@
+Socket server 
+1.set up express server 
+2.socket io server import
+3.new server connection from socketio
+4.add cors and origin -fronted path 3000
+5.methods want to use anything-get,post
+6.frontend socket io-client install
+7.setup socet connection in frontend to get backend por
+
+
+
+
+
+1)import {v4:uuid} = require('uuid');
+2)ocket ser ver import pana aprom --object create panni atha namma acces paniklam
+3)antha objectla server configuration pannanum and frontend config pannanum 
+4)middle vare cors use pannanum in oject - key - origin : request frontend running path;
+5)arry formatla allowing methods kudaknum
+6)credential for cookies 
+7)namespace use panrathu channel mmathiri like seperate communication ex:const namespace = socket.off('todo')=this todo name will known from frontend url generate and this (namespace ) serve data to frontend
+8)namespace.on("connection",(socket)=>{}); nama ena pannum while on connection method frontend message omit pannum pothu..
+9) namma panrom oru empty todolist send panrom;ex: socket.emit('update',todo)
+10) receive pananumna client send use on any key ex:('new',(item)=>{
+    const item = {id:uuid(),value:item}
+})
+11)new id like the unique use {}
+
+full process going under in backend apis
+//process flow
+
+1.first user login througn email id 
+2.user creating the profile that store in backend 
+3.

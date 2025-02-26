@@ -1,0 +1,5 @@
+flow user first login  or signup
+then user redirect to profile creation page 
+after user welcome completeion page then redirect to
+add friends from contact list
+chat main page 
