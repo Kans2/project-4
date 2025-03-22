@@ -1,80 +1,56 @@
-import React,{useEffect,useState} from 'react';
-//import socket from 'socket.io-client';
-//import axios from 'axios';
-//import Sidebar from '../components/sidebar/Sidebar.js';
-//import ChatContainer from '../components/ChatContainer.js';
-//import Navbar from '../components/Navbar.js'; 
+// Chat.js
+import React from 'react';
+import  useChatStore  from '../store/useChatStore.js';
+import Sidebar from '../components/sidebar/Sidebar.js';
+import NoChatSelected from '../components/NoChatSelected.js';
+import ChatContainer from '../components/ChatContainer.js';
+import styled from 'styled-components';
 
-export default function Chat() {
-  /*
-  const [users, setUsers] = useState([]);
-  const [chatRooms, setChatRooms] = useState([]);
-  const [activeChat, setActiveChat] = useState(null); // Current user/room
-  const [messages, setMessages] = useState([]);
+const PageContainer = styled.div`
+  height: 100vh;
+  background-color: #f2f2f2;
+`;
 
-  useEffect(() => {
-    fetchUsers();
-    fetchChatRooms();
-  }, []);
+const ContentContainer = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: 80px;
+  padding-left: 16px;
+  padding-right: 16px;
+`;
 
-  const fetchUsers = async () => {
-   const {res} = axios.get(`/chat/users`, {
-      headers: {
-          Authorization: `Bearer ${localStorage.getItem("token")}`
-      }
-  }).then(response => {
-      console.log(response.data);
-  }).catch(error => {
-      console.error("Error fetching users", error);
-  });
+const ChatWrapper = styled.div`
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  max-width: 1200px;
+  height: calc(100vh - 128px);
+`;
 
-    setUsers(res.data);
-  };
+const ChatContent = styled.div`
+  display: flex;
+  height: 100%;
+  border-radius: 8px;
+  overflow: hidden;
+`;
 
-  const fetchChatRooms = async () => {
-    const res = await axios.get(`/api/chatrooms/${localStorage.getItem("userId")}`);
-    setChatRooms(res.data);
-  };
+const Chat = () => {
+    const { selectedUser } = useChatStore();
 
-  const loadMessages = async () => {
-    if (activeChat) {
-      const url = activeChat.roomId
-        ? `/chat/room/${activeChat.roomId}`
-        : `/chat/messages/${localStorage.getItem("userId")}/${activeChat._id}`;
-      const res = await axios.get(url);
-      setMessages(res.data);
-    }
-  };
-
-  useEffect(() => {
-    loadMessages();
-  }, [activeChat]);
-
-  useEffect(() => {
-    socket.on("newMessage", (message) => {
-      if (
-        (activeChat?.roomId && message.roomId === activeChat.roomId) ||
-        (message.sender === activeChat?._id || message.receiver === activeChat?._id)
-      ) {
-        setMessages((prev) => [...prev, message]);
-      }
-    });
-
-    return () => socket.off("newMessage");
-  }, [activeChat]);
-   */
-  return (
-    /*<div className="chat-page">
-    <Navbar />
-    <div className="chat-container">
-      <Sidebar users={users} chatRooms={chatRooms} setActiveChat={setActiveChat} />
-      <ChatContainer activeChat={activeChat} messages={messages} />
-    </div>
-    </div> */
-
-   <div>
-    <h1>I am chat </h1>
-   </div>
-   
-  )
+    return (
+        <PageContainer>
+            <ContentContainer>
+                <ChatWrapper>
+                    <ChatContent>
+                        <Sidebar />
+                        {!selectedUser ? <NoChatSelected /> : <ChatContainer />}
+                    </ChatContent>
+                </ChatWrapper>
+            </ContentContainer>
+        </PageContainer>
+    );
 };
+
+export default Chat;

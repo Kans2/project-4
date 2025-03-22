@@ -5,6 +5,10 @@ const userSchema = new mongoose.Schema({
     name: { type: String, required: true },
     email: { type: String, required: true, unique: true, index: true },
     image: { type: String }, // User can update profile
+    status: {
+        type: Number,
+        default: 1, // 1 = Active, 0 = Inactive, 2 = Pending
+    },
     CreatedAt: { type: Date, default: Date.now },
 });
 

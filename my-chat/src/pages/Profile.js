@@ -2,10 +2,14 @@ import React, { useState, useEffect,useRef} from 'react';
 import { useNavigate } from 'react-router-dom';
 import axios from 'axios'; // Import axios for API requests
 
+import { FaCamera } from "react-icons/fa6";
 function Profile() {
     const navigate = useNavigate();
 
     const userData = JSON.parse(localStorage.getItem('user-info'));
+
+   
+
 
     const { name: initialName, email: initialEmail, image: initialImage } = userData || {};
 
@@ -98,19 +102,29 @@ function Profile() {
             // Handle error (e.g., show error message)
         }
     };
+   
+    const statusMap = {
+      0: 'Inactive',
+      1: 'Active',
+      2: 'Pending',
+  };
+// ...
+    const handleLogout = ()=>{
+      localStorage.clear();
+      navigate('/login');
+    }
 
     return (
-      <div style={styles.container}>
-      <h2 style={styles.heading}>Profile</h2>
-      <form onSubmit={handleSubmit} style={styles.form}>
-          <div style={styles.profilePictureContainer}>
-              <img
-                  src={profile.image || 'placeholder-image.png'}
-                  alt="Profile"
-                  style={styles.profilePicture}
-              />
-              <div onClick={handleIconClick} style={styles.uploadIcon}>
-                  +
+      
+      <div className="profile-container">
+      <h2>Profile</h2>
+      <br></br>
+      <p>Your Profile Information</p>
+      <form onSubmit={handleSubmit} className="profile-form">
+          <div className="profile-image-container">
+              <img src={profile.image || './avatar.jpg'} alt="Profile" className="profile-image" />
+              <div className="camera-icon" onClick={handleIconClick}>
+                  <FaCamera/>
               </div>
               <input
                   type="file"
@@ -118,98 +132,88 @@ function Profile() {
                   name="file"
                   onChange={handleChange}
                   ref={fileInputRef}
-                  style={{ display: 'none' }}
+                  style={{ display: "none" }}
               />
           </div>
-          <div style={styles.inputGroup}>
-              <label htmlFor="name" style={styles.label}>Username:</label>
-              <input type="text" id="name" name="name" value={profile.name} onChange={handleChange} style={styles.input} />
-              {errors.name && <p style={styles.error}>{errors.name}</p>}
+         
+          <div className="input-group">
+              <label htmlFor="name">Username:</label>
+              <input type="text" id="name" name="name" value={profile.name} onChange={handleChange} />
+              {errors.name && <p className="error-text">{errors.name}</p>}
           </div>
-          <div style={styles.inputGroup}>
-              <label htmlFor="email" style={styles.label}>Email:</label>
-              <input type="email" id="email" name="email" value={profile.email} readOnly style={styles.input} />
+          
+          <div className="input-group">
+              <label htmlFor="email">Email:</label>
+              <input type="email" id="email" name="email" value={profile.email} readOnly />
           </div>
-          <div style={styles.inputGroup}>
-              <label htmlFor="number" style={styles.label}>Number (Optional):</label>
-              <input type="text" id="number" name="number" value={profile.number} onChange={handleChange} style={styles.input} />
+          
+          <div className="input-group">
+              <label htmlFor="number">Number (Optional):</label>
+              <input type="text" id="number" name="number" value={profile.number} onChange={handleChange} />
           </div>
-          <div style={styles.inputGroup}>
-              <label htmlFor="interests" style={styles.label}>Interests:</label>
-              <input type="text" id="interests" name="interests" value={profile.interests} onChange={handleChange} style={styles.input} />
-              {errors.interests && <p style={styles.error}>{errors.interests}</p>}
+          
+          <div className="input-group">
+              <label htmlFor="interests">Interests:</label>
+              <input type="text" id="interests" name="interests" value={profile.interests} onChange={handleChange} />
+              {errors.interests && <p className="error-text">{errors.interests}</p>}
           </div>
-          <button type="submit" style={styles.button}>Save</button>
+          
+          <button type="submit" className="save-btn">Save</button>
+          <button onClick={handleLogout}>Logout here</button>
       </form>
-  </div>
+ 
+
+      
+      {userData && (
+                <div style={styles.accountInfo}>
+                    <h3>Account Information</h3>
+                  
+                    <p style={{display:'flex',justifyContent:'space-between'}}>
+                        Account Status:
+                        
+                        <span style={styles.statusContainer}>
+                            {userData.status === 1 ? ( // Check if status is 1 (Active)
+                                <>
+                                    <span style={styles.activeDot}></span> {statusMap[userData.status]}
+                                </>
+                            ) : (
+                                statusMap[userData.status] || 'Unknown' // Display status or "Unknown"
+                            )}
+                        </span>
+                    </p>
+                </div>
+            )}
+
+     </div>
+
+  
+
     );
 }
 
+
+
 const styles = {
-  container: {
-      maxWidth: '400px',
-      margin: '0 auto',
-      padding: '20px',
-      fontFamily: 'Arial, sans-serif',
-  },
-  heading: {
-      textAlign: 'center',
-      marginBottom: '20px',
-      color: '#333',
-  },
-  form: {
-      display: 'flex',
-      flexDirection: 'column',
-  },
-  profilePictureContainer: {
-      position: 'relative',
-      width: '150px',
-      height: '150px',
-      borderRadius: '50%',
-      overflow: 'hidden',
-      margin: '0 auto 20px',
-  },
-  profilePicture: {
-      width: '100%',
-      height: '100%',
-      objectFit: 'cover',
-  },
-  uploadIcon: {
-      position: 'absolute',
-      bottom: '10px',
-      right: '10px',
-      background: 'rgba(0, 0, 0, 0.5)',
-      color: 'white',
-      padding: '5px',
-      borderRadius: '50%',
-      cursor: 'pointer',
-  },
-  inputGroup: {
-      marginBottom: '15px',
-  },
-  label: {
-      display: 'block',
-      marginBottom: '5px',
-      color: '#555',
-  },
-  input: {
-      width: '100%',
-      padding: '10px',
-      borderRadius: '5px',
+  // ... (other styles) ...
+  accountInfo: {
+      marginTop: '20px',
+      padding: '15px',
       border: '1px solid #ddd',
-      boxSizing: 'border-box',
-  },
-  error: {
-      color: 'red',
-      marginTop: '5px',
-  },
-  button: {
-      backgroundColor: '#007bff',
-      color: 'white',
-      padding: '10px 15px',
       borderRadius: '5px',
-      border: 'none',
-      cursor: 'pointer',
+  },
+  statusContainer: {
+      display: 'inline-flex',
+      alignItems: 'center',
+      marginLeft: '5px',
+  },
+  activeDot: {
+      width: '10px',
+      height: '10px',
+      borderRadius: '50%',
+      backgroundColor: 'green',
+      marginRight: '5px',
+      boxShadow: '0 0 5px green, 0 0 10px green', // Glowing effect
+      animation: 'glow 1.5s infinite alternate', // Glowing animation
   },
 };
 

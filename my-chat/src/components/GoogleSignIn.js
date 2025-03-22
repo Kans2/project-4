@@ -12,14 +12,15 @@ export default function GoogleSignIn() {
                 
                 const result = await googleAuth(authResult['code']);
 
-                const {googleId,email,name,image}= result.data.user;
+                const {googleId,email,name,image,CreatedAt,status}= result.data.user;
                  
                 const token = result.data.token;
-                const obj = {email,name,image,token};
+                
+                const obj = {email,name,image,token,CreatedAt,status};
 
                 localStorage.setItem('user-info',JSON.stringify(obj));
                  
-               navigate('/profile');
+                navigate('/profile');
 
             }
         } catch (error) {

@@ -1,0 +1,87 @@
+import React from 'react';
+import { X } from 'lucide-react';
+import  useChatStore  from '../store/useChatStore.js';
+//import { useAuthStore } from '../store/useAuthStore';
+import styled from 'styled-components';
+
+
+const HeaderContainer = styled.div`
+  width:300%;
+  padding: 10px;
+  border-bottom: 1px solid #ddd;
+`;
+
+const HeaderContent = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+`;
+
+const UserInfoContainer = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 12px;
+`;
+
+const AvatarContainer = styled.div`
+  position: relative;
+`;
+
+const AvatarImage = styled.img`
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+`;
+
+const UserDetails = styled.div`
+  display: flex;
+  flex-direction: column;
+`;
+
+const FullName = styled.h3`
+  font-weight: 500;
+  margin: 0;
+`;
+
+const OnlineStatus = styled.p`
+  font-size: 0.875rem;
+  color: #888;
+  margin: 0;
+`;
+
+const CloseButton = styled.button`
+  background: none;
+  border: none;
+  cursor: pointer;
+`;
+
+const ChatHeader = () => {
+    const { selectedUser, setSelectedUser } = useChatStore();
+    const  onlineUsers  = [];
+
+    if (!selectedUser) return null; // Or render a placeholder
+
+    return (
+        <HeaderContainer>
+            <HeaderContent>
+                <UserInfoContainer>
+                    <AvatarContainer>
+                        <AvatarImage src={selectedUser.image || './avatar.jpg'} alt={selectedUser.name} />
+                    </AvatarContainer>
+                    <UserDetails>
+                        <FullName>{selectedUser.name}</FullName>
+                        <OnlineStatus>
+                            {onlineUsers.includes(selectedUser._id) ? 'Online' : 'Offline'}
+                        </OnlineStatus>
+                    </UserDetails>
+                </UserInfoContainer>
+                <CloseButton onClick={() => setSelectedUser(null)}>
+                    <X />
+                </CloseButton>
+            </HeaderContent>
+        </HeaderContainer>
+    );
+};
+
+export default ChatHeader;

@@ -3,6 +3,7 @@ import './App.css';
 import {BrowserRouter as Router,Routes,Route,Navigate} from 'react-router-dom';
 import RefreshHandler from './components/RefreshHandler.js';
 import LoginPage from './pages/LoginPage.js';
+import SettingsPage from './pages/Settings.js';
 //import CreateAccount from './pages/CreateAccount.js';
 //import Home from './pages/Home.js';
 import Chat from './pages/Chat.js';
@@ -33,6 +34,7 @@ function App() {
           <Route path="*" element={<NotFound/>}/>
           <Route path='/profile' element = {<PrivateRoute element={<Profile/>}/>}/>
           <Route path='/chat' element={<PrivateRoute element={<Chat/>}/>}/>
+          <Route path='/settings' element={<SettingsPage/>}/>
         </Routes>
         
       </Router>

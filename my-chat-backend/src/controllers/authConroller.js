@@ -4,7 +4,7 @@ import axios from "axios";
 import {oauth2client} from '../utils/googleConfig.js';
 import User from "../db/User.js";
 import jwt from 'jsonwebtoken';
-import { AwsClient } from 'google-auth-library';
+
 
 
 const googleLogin = async (req, res) => {
@@ -37,10 +37,11 @@ const googleLogin = async (req, res) => {
         const { _id } = user;
         const token = jwt.sign({ _id, email }, process.env.JWT_SECRET);
 
+
         return res.status(200).json({
             message: "Success",
-            token,
             user,
+            token,
         });
     } catch (error) {
         console.error("Google Login Error:", error);

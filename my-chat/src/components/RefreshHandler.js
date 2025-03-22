@@ -12,9 +12,6 @@ export default function RefreshHandler({setIsAuthenticated}) {
           const token = JSON.parse(data)?.token;
           if(token){
             setIsAuthenticated(true);
-            if(location.pathname === '/'|| location.pathname === '/login'){
-                navigate('/profile',{replace : false});
-            }
           }
     },[location,navigate,setIsAuthenticated]);
      

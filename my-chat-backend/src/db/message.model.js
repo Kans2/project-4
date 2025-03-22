@@ -3,11 +3,11 @@ import mongoose from "mongoose";
 const MessageSchema = new mongoose.Schema(
   {
     sender: { type: mongoose.Schema.Types.ObjectId, ref: "User", required: true },
-    receiver: { type: mongoose.Schema.Types.ObjectId, ref: "User"},
+    receiver: { type: mongoose.Schema.Types.ObjectId, ref: "User",required:true},
     roomId: { type: String }, 
     text: { type: String, required: true },
     message: { type: String, default: "" },
-    fileUrl: { type: String, default: "" }, // For file sharing
+    image: { type: String, default: "" }, // For file sharing
     timestamp: { type: Date, default: Date.now },
     seen: { type: Boolean, default: false }
   },

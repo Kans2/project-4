@@ -1,52 +1,37 @@
-import react,{useState} from "react";
-import socket from "../services/socket";
-import axios from "axios";
+import React from 'react';
+import useChatStore from '../store/useChatStore';
+import { useEffect } from 'react';
+import styled from 'styled-components';
+import ChatHeader from './ChatHeader.js';
+import MessageInput from '../components/MessageInput.js';
+import MessageSkeleton from '../components/MessageSkeleton.js';
+export default function ChatContainer() {
 
-const ChatContainer = ({ activeChat, messages }) => {
-    const [messageText, setMessageText] = useState("");
-    const [file, setFile] = useState(null);
-    const userId = localStorage.getItem("userId");
+  const {messages,getMessages,isMessagesLoading,selectedUser} = useChatStore();
+
+  useEffect(()=>{
+    getMessages(selectedUser._id)
+  },[selectedUser._id,getMessages]);
   
-    const sendMessage = async () => {
-      if (!messageText.trim() && !file) return;
-  
-      const messageData = {
-        sender: userId,
-        receiver: activeChat?._id,
-        roomId: activeChat?.roomId,
-        text: messageText,
-      };
-  
-      if (file) {
-        const formData = new FormData();
-        formData.append("file", file);
-        const res = await axios.post("/api/upload", formData);
-        messageData.file = res.data.fileUrl;
-      }
-  
-      socket.emit("sendMessage", messageData);
-      setMessageText("");
-      setFile(null);
-    };
-  
-    return (
-      <div className="chat-box">
-        <div className="messages">
-          {messages.map((msg) => (
-            <div key={msg._id} className={`message ${msg.sender === userId ? "sent" : "received"}`}>
-              {msg.file && <img src={msg.file} alt="Attachment" className="attachment" />}
-              <p>{msg.text}</p>
-            </div>
-          ))}
-        </div>
-  
-        <div className="chat-input">
-          <input type="text" placeholder="Type a message..." value={messageText} onChange={(e) => setMessageText(e.target.value)} />
-          <input type="file" onChange={(e) => setFile(e.target.files[0])} />
-          <button onClick={sendMessage}>Send</button>
-        </div>
+  const Skelton = styled.div`
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+`;
+
+  if(isMessagesLoading) return (
+   <Skelton>
+      <ChatHeader/>
+      <MessageSkeleton/>
+      <MessageInput/>
+    </Skelton>
+  )
+  return (
+      <div>
+        <ChatHeader/>
+        <p>messages........</p>
+        <MessageInput/>
       </div>
-    );
-  };
-  
-export default ChatContainer;
+  )
+}

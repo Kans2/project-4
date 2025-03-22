@@ -4,7 +4,7 @@ import mongoose from 'mongoose'
 import cors from 'cors';
 import authRoutes from './routes/api/auth.js';
 import profileRoutes from './routes/api/profile.js' ;
-
+import messageRoutes from './routes/api/message.route.js';
 
 
 
@@ -26,6 +26,7 @@ app.use('/uploads', express.static('uploads'));
 
 app.use('/auth', authRoutes);
 app.use('/user',profileRoutes);
+app.use('/messages',messageRoutes);
 
 
 
