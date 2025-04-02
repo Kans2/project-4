@@ -5,13 +5,12 @@ import cors from 'cors';
 import authRoutes from './routes/api/auth.js';
 import profileRoutes from './routes/api/profile.js' ;
 import messageRoutes from './routes/api/message.route.js';
+import {app,server} from './lib/socket.js';
 
 
 
 
 
-
-const app = express();
 
 const PORT = process.env.PORT || 8080;
 
@@ -48,7 +47,7 @@ app.get('/hello', (req, res) => {
       });
       console.log('✅ Successfully connected to Database...');
 
-      app.listen(PORT, () => {
+      server.listen(PORT, () => {
           console.log(`🚀 Server running at http://localhost:${PORT}`);
       });
   } catch (error) {

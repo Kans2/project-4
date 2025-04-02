@@ -3,10 +3,10 @@ import { X } from 'lucide-react';
 import  useChatStore  from '../store/useChatStore.js';
 //import { useAuthStore } from '../store/useAuthStore';
 import styled from 'styled-components';
-
+import { useAuthStore } from '../store/useAuthStore.js';
 
 const HeaderContainer = styled.div`
-  width:300%;
+  width:100%;
   padding: 10px;
   border-bottom: 1px solid #ddd;
 `;
@@ -58,7 +58,9 @@ const CloseButton = styled.button`
 
 const ChatHeader = () => {
     const { selectedUser, setSelectedUser } = useChatStore();
-    const  onlineUsers  = [];
+    
+      
+        const onlineUsers = useAuthStore((state) => state.onlineUsers);
 
     if (!selectedUser) return null; // Or render a placeholder
 

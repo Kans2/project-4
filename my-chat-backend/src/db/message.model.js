@@ -6,7 +6,6 @@ const MessageSchema = new mongoose.Schema(
     receiver: { type: mongoose.Schema.Types.ObjectId, ref: "User",required:true},
     roomId: { type: String }, 
     text: { type: String, required: true },
-    message: { type: String, default: "" },
     image: { type: String, default: "" }, // For file sharing
     timestamp: { type: Date, default: Date.now },
     seen: { type: Boolean, default: false }

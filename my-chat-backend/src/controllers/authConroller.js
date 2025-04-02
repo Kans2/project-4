@@ -10,7 +10,7 @@ import jwt from 'jsonwebtoken';
 const googleLogin = async (req, res) => {
     try {
         const { code } = req.query;
-        console.log("Authorization Code:", code);
+       
 
         const googleRes = await oauth2client.getToken(code);
        

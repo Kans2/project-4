@@ -1,6 +1,7 @@
 import React, { useState, useEffect,useRef} from 'react';
 import { useNavigate } from 'react-router-dom';
 import axios from 'axios'; // Import axios for API requests
+import toast from 'react-hot-toast';
 
 import { FaCamera } from "react-icons/fa6";
 function Profile() {
@@ -94,11 +95,14 @@ function Profile() {
                     'Authorization': `Bearer ${token}`,
                 },
             });
+            toast.success('Profile Updated Sucessfully');
             console.log('Profile updated successfully:', response.data);
 
             navigate('/chat');
         } catch (error) {
+
             console.error('Error saving profile:', error);
+            toast.error('Error While Saving Profile ',error)
             // Handle error (e.g., show error message)
         }
     };

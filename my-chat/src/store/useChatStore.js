@@ -1,7 +1,7 @@
 // useChatStore.js
 import {create} from 'zustand';
 import axios from 'axios';
-import toast from 'react-hot-toast';
+import {useAuthStore} from './useAuthStore.js';
 const useChatStore = create((set, get) => ({
     users: [],
     messages: [],
@@ -34,30 +34,85 @@ const useChatStore = create((set, get) => ({
         set({ isMessagesLoading: true, error: null });
         try {
             const userInfo = JSON.parse(localStorage.getItem('user-info'));
+         
             if (!userInfo || !userInfo.token) {
-                throw new Error('No token found in localStorage');
+                console.error('getMessages: No token found in localStorage');
+                set({ error: 'Authentication error', isMessagesLoading: false });
+                return; // Stop execution if no token
             }
             const token = userInfo.token;
-    
+
             const response = await axios.get(`http://localhost:8080/messages/${userId}`, {
                 headers: {
                     Authorization: `Bearer ${token}`,
                 },
             });
+            console.log('getMessages: API response:', response.data);
+
             set({ messages: response.data, isMessagesLoading: false });
         } catch (error) {
+            console.error('getMessages: API error:', error);
             set({ error: error.message, isMessagesLoading: false });
         }
     },
-/*
-    sendMessage: async (userId, text, image) => {
+
+    sendMessage: async (messageData) => {
         try {
-            const response = await axios.post(`/api/messages/send/${userId}`, { text, image });
+            const userInfo = JSON.parse(localStorage.getItem('user-info'));
+            if (!userInfo || !userInfo.token) {
+                throw new Error('No token found in localStorage');
+            }
+            const token = userInfo.token;
+    
+            const selectedUser = get().selectedUser; // Get selectedUser from the store
+    
+            if (!selectedUser) {
+                throw new Error('No selected user');
+            }
+    
+            const response = await axios.post(
+                `http://localhost:8080/messages/send/${selectedUser._id}`, // Use selectedUser._id
+                messageData, // Pass messageData object
+                {
+                    headers: {
+                        Authorization: `Bearer ${token}`,
+                    },
+                }
+            );
             set({ messages: [...get().messages, response.data] });
         } catch (error) {
             set({ error: error.message });
         }
-    }, */
+    },
+
+    subscribeToMessages: () => {
+        const { selectedUser } = get();
+        const socket = useAuthStore.getState().socket;
+      
+        if (!selectedUser || !socket) {
+          return;
+        }
+      
+        socket.on("receive-message", (newMessage) => {
+          // Check if the new message is related to the currently selected chat
+          const isMessageInCurrentChat =
+            (newMessage.sender === selectedUser._id && newMessage.receiver === useAuthStore.getState().authUser?._id) ||
+            (newMessage.receiver === selectedUser._id && newMessage.sender === useAuthStore.getState().authUser?._id);
+      
+          if (isMessageInCurrentChat) {
+            set((state) => ({
+              messages: [...state.messages, newMessage],
+            }));
+          }
+        });
+      },
+      
+      unsubscribeFromMessages: () => {
+        const socket = useAuthStore.getState().socket;
+        if (socket) {
+          socket.off("receive-message");
+        }
+      },
 
     setSelectedUser: (user) => {
         set({ selectedUser: user });

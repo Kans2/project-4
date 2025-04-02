@@ -2,7 +2,7 @@ import React from 'react';
 import {useGoogleLogin} from '@react-oauth/google';
 import { googleAuth } from './api';
 import {useNavigate} from 'react-router-dom';
-
+import {toast} from 'react-hot-toast';
 export default function GoogleSignIn() {
     const navigate = useNavigate();
 
@@ -12,14 +12,14 @@ export default function GoogleSignIn() {
                 
                 const result = await googleAuth(authResult['code']);
 
-                const {googleId,email,name,image,CreatedAt,status}= result.data.user;
+                const {_id,email,name,image,CreatedAt,status}= result.data.user;
                  
                 const token = result.data.token;
                 
-                const obj = {email,name,image,token,CreatedAt,status};
+                const obj = {_id,email,name,image,token,CreatedAt,status};
 
                 localStorage.setItem('user-info',JSON.stringify(obj));
-                 
+                toast.success('Loggedin Succesfully');
                 navigate('/profile');
 
             }

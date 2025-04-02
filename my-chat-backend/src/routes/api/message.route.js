@@ -7,7 +7,7 @@ const router = express.Router();
 
 
 router.get('/users',authMiddleware,getUsersForSidebar);
-router.get('/:id',authMiddleware,getMessages);
+router.get('/:userId',authMiddleware,getMessages);
 router.post('/send/:id',authMiddleware,sendMessage);
 
 export default router;
