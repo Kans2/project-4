@@ -10,6 +10,7 @@ import { useEffect } from 'react';
 import {Toaster} from 'react-hot-toast';
 import {Loader} from 'lucide-react';
 import { useAuthStore } from './store/useAuthStore'; // Import your store
+
 console.log("App.js rendering...");
 
 function App() {
@@ -29,8 +30,8 @@ function App() {
     );
 
     return (
+      <>
       <div>
-     
         <Router>
         <Routes>
           <Route path="/" element={<Navigate to='/login'/>} />
@@ -44,6 +45,7 @@ function App() {
   
       <Toaster/>
       </div>
+      </>
     );
 }
 

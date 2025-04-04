@@ -88,7 +88,6 @@ const ChatContainer = () => {
   return (
     
     <div style={{ flexGrow: 1, display: "flex", flexDirection: "column", overflow: "auto" }}>
-
       <ChatHeader />
 
       {/* Image Popup Overlay */}
