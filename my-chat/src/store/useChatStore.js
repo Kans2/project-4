@@ -9,6 +9,21 @@ const useChatStore = create((set, get) => ({
     isUserLoading: false,
     isMessagesLoading: false,
     error: null,
+    typingUsers: [],
+
+
+   
+setTypingUser: (userId) => {
+    set((state) => ({
+        typingUsers: [...new Set([...state.typingUsers, userId])]
+    }));
+},
+
+removeTypingUser: (userId) => {
+    set((state) => ({
+        typingUsers: state.typingUsers.filter((id) => id !== userId)
+    }));
+},
 
     getUsers: async () => {
         set({ isUserLoading: true, error: null });
@@ -86,26 +101,32 @@ const useChatStore = create((set, get) => ({
     },
 
     subscribeToMessages: () => {
-        const { selectedUser } = get();
+        const { selectedUser, setTypingUser, removeTypingUser } = get();
         const socket = useAuthStore.getState().socket;
-      
-        if (!selectedUser || !socket) {
-          return;
-        }
-      
+    
+        if (!selectedUser || !socket) return;
+    
         socket.on("receive-message", (newMessage) => {
-          // Check if the new message is related to the currently selected chat
-          const isMessageInCurrentChat =
-            (newMessage.sender === selectedUser._id && newMessage.receiver === useAuthStore.getState().authUser?._id) ||
-            (newMessage.receiver === selectedUser._id && newMessage.sender === useAuthStore.getState().authUser?._id);
-      
-          if (isMessageInCurrentChat) {
-            set((state) => ({
-              messages: [...state.messages, newMessage],
-            }));
-          }
+            const isMessageInCurrentChat =
+                (newMessage.sender === selectedUser._id && newMessage.receiver === useAuthStore.getState().authUser?._id) ||
+                (newMessage.receiver === selectedUser._id && newMessage.sender === useAuthStore.getState().authUser?._id);
+    
+            if (isMessageInCurrentChat) {
+                set((state) => ({
+                    messages: [...state.messages, newMessage],
+                }));
+            }
         });
-      },
+    
+        socket.on("user-typing", ({ senderId }) => {
+            setTypingUser(senderId);
+        });
+    
+        socket.on("user-stop-typing", ({ senderId }) => {
+            removeTypingUser(senderId);
+        });
+    },
+    
       
       unsubscribeFromMessages: () => {
         const socket = useAuthStore.getState().socket;

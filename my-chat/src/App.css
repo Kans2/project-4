@@ -2,7 +2,57 @@
 @tailwind components;
 @tailwind utilities;
 
+/* App.css */
+:root {
+  --primary-color: #f8f9fa; /* Default light background */
+  --text-color: #212529; /* Default dark text */
+  --accent-color: #007bff; /* Default blue accent */
+}
 
+body {
+  background-color: var(--primary-color);
+  color: var(--text-color);
+  transition: background-color 0.3s ease, color 0.3s ease; /* Smooth transitions */
+}
+
+/* Example for other components - adjust selectors as needed */
+.navbar {
+  background-color: var(--primary-color);
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.navbar a {
+  color: var(--text-color);
+}
+
+/* You can also target specific elements based on the data-theme attribute */
+[data-theme='dark'] .navbar {
+  background-color: var(--primary-color); /* Will be #343a40 in dark mode */
+  border-bottom-color: #555;
+}
+
+[data-theme='dark'] .navbar a {
+  color: var(--text-color); /* Will be #f8f9fa in dark mode */
+}
+
+/* Example for ChatContainer */
+.chat-container {
+  background-color: var(--primary-color);
+  color: var(--text-color);
+}
+
+/* Example for Message Bubble */
+.message-bubble.own {
+  background-color: #DCF8C6; /* Keep specific colors */
+  color: var(--text-color);
+}
+
+.message-bubble.other {
+  background-color: #F0F0F0; /* Keep specific colors */
+  color: var(--text-color);
+}
+
+/* Add more theme-aware styles for your components */
 .welcome-text{
  position: absolute;
  top:30%;

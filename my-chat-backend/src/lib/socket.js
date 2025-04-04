@@ -65,6 +65,24 @@ io.on("connection", (socket) => {
       console.error("Error saving and emitting message:", error);
     }
   });
+
+   
+  // Typing Indicator
+socket.on("typing", ({ receiverId }) => {
+  const receiverSocketId = getReceiverSocketId(receiverId);
+  if (receiverSocketId) {
+    io.to(receiverSocketId).emit("user-typing", { senderId: userId });
+  }
+});
+
+socket.on("stop-typing", ({ receiverId }) => {
+  const receiverSocketId = getReceiverSocketId(receiverId);
+  if (receiverSocketId) {
+    io.to(receiverSocketId).emit("user-stop-typing", { senderId: userId });
+  }
+});
+
+  
 });
 
 export { io, app, server };

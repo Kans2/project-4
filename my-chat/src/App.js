@@ -30,6 +30,7 @@ function App() {
 
     return (
       <div>
+     
         <Router>
         <Routes>
           <Route path="/" element={<Navigate to='/login'/>} />
@@ -40,6 +41,7 @@ function App() {
           <Route path='/settings' element={authUser ? < SettingsPage/> : <Navigate to={'/login'}/>}/>
         </Routes>
       </Router>
+  
       <Toaster/>
       </div>
     );

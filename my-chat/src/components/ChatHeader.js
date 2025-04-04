@@ -1,9 +1,11 @@
 import React from 'react';
 import { X } from 'lucide-react';
+import {useEffect} from 'react';
 import  useChatStore  from '../store/useChatStore.js';
 //import { useAuthStore } from '../store/useAuthStore';
 import styled from 'styled-components';
 import { useAuthStore } from '../store/useAuthStore.js';
+
 
 const HeaderContainer = styled.div`
   width:100%;
@@ -57,12 +59,14 @@ const CloseButton = styled.button`
 `;
 
 const ChatHeader = () => {
-    const { selectedUser, setSelectedUser } = useChatStore();
+    const { selectedUser, setSelectedUser ,typingUsers} = useChatStore();
     
       
         const onlineUsers = useAuthStore((state) => state.onlineUsers);
 
     if (!selectedUser) return null; // Or render a placeholder
+  
+    const isTyping = typingUsers.includes(selectedUser._id); // ✅ Check if user is typing
 
     return (
         <HeaderContainer>
@@ -76,6 +80,11 @@ const ChatHeader = () => {
                         <OnlineStatus>
                             {onlineUsers.includes(selectedUser._id) ? 'Online' : 'Offline'}
                         </OnlineStatus>
+                        {isTyping && (
+                          <span style={{ color: '#0d6efd', fontSize: '0.75rem' }}>
+                            Typing...
+                          </span>
+                        )}
                     </UserDetails>
                 </UserInfoContainer>
                 <CloseButton onClick={() => setSelectedUser(null)}>

@@ -1,16 +1,25 @@
-import  useChatStore  from "../store/useChatStore.js";
+import useChatStore from "../store/useChatStore.js";
 import { useEffect, useRef, useState } from "react";
 import { format } from "date-fns";
-import Navbar from '../components/Navbar.js';
 import ChatHeader from "../components/ChatHeader.js";
 import MessageInput from "./MessageInput.js";
 import MessageSkeleton from "./MessageSkeleton.js";
+import Navbar from '../components/Navbar.js';
 
 const ChatContainer = () => {
-  const { messages, getMessages,subscribeToMessages,  unsubscribeFromMessages, isMessagesLoading, selectedUser } = useChatStore();
+  const {
+    messages,
+    getMessages,
+    subscribeToMessages,
+    unsubscribeFromMessages,
+    isMessagesLoading,
+    selectedUser,
+  } = useChatStore();
+
   const messageEndRef = useRef(null);
   const [loggedInUserId, setLoggedInUserId] = useState(null);
   const [loggedInUserImage, setLoggedInUserImage] = useState(null);
+  const [popupImage, setPopupImage] = useState(null);
 
   useEffect(() => {
     const userInfo = localStorage.getItem("user-info");
@@ -33,7 +42,7 @@ const ChatContainer = () => {
     return () => {
       unsubscribeFromMessages();
     };
-  }, [selectedUser?._id, getMessages,subscribeToMessages, unsubscribeFromMessages]);
+  }, [selectedUser?._id,getMessages,unsubscribeFromMessages,subscribeToMessages]);
 
   useEffect(() => {
     messageEndRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -43,13 +52,27 @@ const ChatContainer = () => {
     try {
       return format(new Date(timestamp), "HH:mm");
     } catch (error) {
-      console.error("Error formatting timestamp:", error);
       return "";
     }
   };
 
   const isOwnMessage = (message) => {
     return message.sender === loggedInUserId;
+  };
+
+  const getTailStyle = (own) => {
+    return own
+      ? { borderBottomRightRadius: "0px", borderBottomLeftRadius: "16px" }
+      : { borderBottomLeftRadius: "0px", borderBottomRightRadius: "16px" };
+  };
+
+  const isLastMessageFromMe = (index) => {
+    const msg = messages[index];
+    const nextMsg = messages[index + 1];
+    return (
+      isOwnMessage(msg) &&
+      (!nextMsg || nextMsg.sender !== loggedInUserId)
+    );
   };
 
   if (isMessagesLoading) {
@@ -65,60 +88,126 @@ const ChatContainer = () => {
   return (
     
     <div style={{ flexGrow: 1, display: "flex", flexDirection: "column", overflow: "auto" }}>
-   
+
       <ChatHeader />
 
-      <div style={{ flexGrow: 1, overflowY: "auto", padding: "1rem", display: "flex", flexDirection: "column", gap: "0.75rem" }}>
-        {messages.map((message) => (
-          <div
-            key={message._id}
+      {/* Image Popup Overlay */}
+      {popupImage && (
+        <div
+          onClick={() => setPopupImage(null)}
+          style={{
+            position: "fixed",
+            top: 0,
+            left: 0,
+            width: "100vw",
+            height: "100vh",
+            background: "rgba(0, 0, 0, 0.7)",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            zIndex: 1000,
+            cursor: "pointer",
+          }}
+        >
+          <img
+            src={popupImage}
+            alt="Full View"
             style={{
-              display: "flex",
-              alignItems: "flex-start",
-              gap: "0.5rem",
-              flexDirection: isOwnMessage(message) ? "row-reverse" : "row",
+              maxWidth: "90%",
+              maxHeight: "90%",
+              borderRadius: "10px",
+              boxShadow: "0 0 20px rgba(255,255,255,0.3)",
             }}
-            ref={isOwnMessage(message) ? messageEndRef : null}
-          >
-            <div style={{ width: "40px", height: "40px", borderRadius: "50%", overflow: "hidden", border: "1px solid #ddd" }}>
-              <img
-                src={
-                  isOwnMessage(message)
-                    ? loggedInUserImage || "/avatar.png"
-                    : selectedUser?.image || "/avatar.png"
-                }
-                alt="profile pic"
-                style={{ width: "100%", height: "100%", objectFit: "cover" }}
-              />
-            </div>
-            <div style={{ display: "flex", flexDirection: "column" }}>
-              <div style={{ marginBottom: "0.25rem" }}>
-                <time style={{ fontSize: "0.75rem", color: "#888", marginLeft: "0.25rem" }}>
-                  {formatMessageTime(message.createdAt)}
-                </time>
-              </div>
+          />
+        </div>
+      )}
+
+      <div
+        style={{
+          flexGrow: 1,
+          overflowY: "auto",
+          padding: "1rem",
+          display: "flex",
+          flexDirection: "column",
+          gap: "0.75rem",
+        }}
+      >
+        {messages.map((message, index) => {
+          const own = isOwnMessage(message);
+          const showSeen = isLastMessageFromMe(index) && message.seen;
+
+          return (
+            <div
+              key={message._id}
+              style={{
+                display: "flex",
+                alignItems: "flex-end",
+                gap: "0.5rem",
+                flexDirection: own ? "row-reverse" : "row",
+              }}
+              ref={own ? messageEndRef : null}
+            >
+              {/* Avatar */}
               <div
                 style={{
-                  backgroundColor: isOwnMessage(message) ? "#DCF8C6" : "#F0F0F0",
-                  color: "#333",
-                  borderRadius: "8px",
-                  padding: "0.5rem 0.75rem",
-                  maxWidth: "80%",
-                  wordBreak: "break-word",
+                  width: "36px",
+                  height: "36px",
+                  borderRadius: "50%",
+                  overflow: "hidden",
+                  border: "1px solid #ccc",
                 }}
               >
-                {message.image && (
-                  <img
-                    src={message.image}
-                    alt="Attachment"
-                    style={{ maxWidth: "200px", borderRadius: "4px", marginBottom: "0.5rem" }}
-                  />
-                )}
-                {message.text && <p>{message.text}</p>}
+                <img
+                  src={own ? loggedInUserImage || "/avatar.png" : selectedUser?.image || "/avatar.png"}
+                  alt="avatar"
+                  style={{ width: "100%", height: "100%", objectFit: "cover" }}
+                />
+              </div>
+
+              {/* Message Bubble */}
+              <div style={{ display: "flex", flexDirection: "column", alignItems: own ? "flex-end" : "flex-start" }}>
+                <div
+                  style={{
+                    backgroundColor: own ? "#d1f7c4" : "#e8e8e8",
+                    color: "#000",
+                    borderRadius: "16px",
+                    padding: "0.5rem 0.75rem",
+                    maxWidth: "300px",
+                    wordBreak: "break-word",
+                    position: "relative",
+                    ...getTailStyle(own),
+                  }}
+                >
+                  {/* Image */}
+                  {message.image && (
+                    <img
+                      src={message.image}
+                      alt="Attachment"
+                      onClick={() => setPopupImage(message.image)}
+                      style={{
+                        width: "100%",
+                        maxHeight: "180px",
+                        borderRadius: "8px",
+                        marginBottom: message.text ? "0.5rem" : "0",
+                        cursor: "pointer",
+                        objectFit: "cover",
+                      }}
+                    />
+                  )}
+
+                  {/* Text */}
+                  {message.text && <p style={{ margin: 0 }}>{message.text}</p>}
+                </div>
+
+                {/* Timestamp and Seen */}
+                <div style={{ fontSize: "0.75rem", color: "#999", marginTop: "0.25rem" }}>
+                  {formatMessageTime(message.createdAt)}
+                  {showSeen && <span style={{ marginLeft: "8px", color: "#4CAF50" }}>Seen</span>}
+                </div>
               </div>
             </div>
-          </div>
-        ))}
+          );
+        })}
         <div ref={messageEndRef} />
       </div>
 
@@ -126,4 +215,5 @@ const ChatContainer = () => {
     </div>
   );
 };
+
 export default ChatContainer;
