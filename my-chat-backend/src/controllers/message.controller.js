@@ -1,6 +1,8 @@
 import UserProfile from '../db/UserProfile.js';
 import Message from "../db/message.model.js";
 import {io,getReceiverSocketId} from '../lib/socket.js';
+
+
 const getUsersForSidebar = async (req, res) => {
     try {
         const loggedInUserId = req.user._id; // Assuming req.user._id contains the logged-in user's ID
@@ -29,7 +31,7 @@ const getMessages = async (req, res) => {
         const loggedInUserId = req.user._id; // Assuming req.user._id contains the logged-in user's ID
         const otherUserId = req.params.userId; // Assuming you pass the other user's ID in the URL params
 
-
+          
         // Find messages between the two users
         const messages = await Message.find({
             $or: [
@@ -37,7 +39,7 @@ const getMessages = async (req, res) => {
                 { sender: otherUserId, receiver: loggedInUserId },
             ],
         }).sort({ createdAt: 1 }); // Sort messages by creation time
-
+         
         
         res.status(200).json(messages);
     } catch (error) {

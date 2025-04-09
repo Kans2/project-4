@@ -1,8 +1,10 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import { User, Settings, LogOut } from 'lucide-react';
+import { User, LogOut } from 'lucide-react';
 import styled from 'styled-components';
 import { useAuthStore } from '../store/useAuthStore';
+import ThemeToggle from './ToogleTheme';
+
 
 const NavbarContainer = styled.nav`
   background-color: #f8f9fa;
@@ -46,12 +48,7 @@ const Navbar = () => {
             <span>Profile</span>
           </NavItem>
           
-          <NavItem onClick={() => navigate('/settings')}>
-            <IconWrapper>
-              <Settings size={20} />
-            </IconWrapper>
-            <span>Settings</span>
-          </NavItem>
+        
 
           <NavItem onClick={handleLogout}>
             <IconWrapper>

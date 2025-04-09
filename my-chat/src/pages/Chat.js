@@ -5,6 +5,7 @@ import Sidebar from '../components/sidebar/Sidebar.js';
 import NoChatSelected from '../components/NoChatSelected.js';
 import ChatContainer from '../components/ChatContainer.js';
 import styled from 'styled-components';
+import Navbar from '../components/Navbar.js';
 
 const PageContainer = styled.div`
   height: 100vh;
@@ -15,7 +16,7 @@ const ContentContainer = styled.div`
   display: flex;
   align-items: center;
   justify-content: center;
-  padding-top: 80px;
+  padding-top: 50px;
   padding-left: 16px;
   padding-right: 16px;
 `;
@@ -36,11 +37,14 @@ const ChatContent = styled.div`
   overflow: hidden;
 `;
 
+
+
 const Chat = () => {
     const { selectedUser } = useChatStore();
 
     return (
         <PageContainer>
+        <Navbar/>
             <ContentContainer>
                 <ChatWrapper>
                     <ChatContent>

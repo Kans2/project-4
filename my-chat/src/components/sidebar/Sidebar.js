@@ -9,7 +9,7 @@ const SidebarContainer = styled.aside`
   height: 100%;
   width: 80px;
   @media (min-width: 1024px) {
-    width: 288px;
+    width:288px;
   }
   border-right: 1px solid #ddd;
   display: flex;
@@ -50,11 +50,18 @@ const FilterButton = styled.button`
   color: ${(props) => (props.active ? '#047857' : '#555')};
   font-weight: 500;
   transition: all 0.2s ease;
+
   &:hover {
     background: #d1fae5;
     color: #065f46;
   }
+
+  @media (max-width: 1023px) {
+    display: none; /* hide original on mobile */
+  }
 `;
+
+
 
 const UserList = styled.div`
   overflow-y: auto;
@@ -109,6 +116,15 @@ const OnlineDot = styled.span`
   box-shadow: 0 0 0.5rem 0.2rem rgba(34, 197, 94, 0.6);
 `;
 
+const FilterWrapper = styled.div`
+padding: 12px 16px;
+
+@media (min-width: 1024px) {
+  display: none; /* Hide on desktop */
+}
+`;
+
+
 const UserInfoContainer = styled.div`
   display: none;
   @media (min-width: 1024px) {
@@ -162,6 +178,16 @@ const Sidebar = () => {
           </FilterButton>
         </HeaderContent>
       </SidebarHeader>
+      <FilterWrapper>
+  <FilterButton
+    onClick={() => setShowOnlineOnly((prev) => !prev)}
+    active={showOnlineOnly}
+    style={{ display: 'block' }} // override display none from styled-component
+  >
+    {showOnlineOnly ? 'Show All' : 'Show Online'}
+  </FilterButton>
+</FilterWrapper>
+
 
       <UserList>
         {showOnlineOnly ? (
@@ -176,7 +202,7 @@ const Sidebar = () => {
                     isSelected={selectedUser && selectedUser._id === user._id}
                   >
                     <AvatarContainer>
-                      <AvatarImage src={user.image || '/avatar.jpg'} alt={user.name} />
+                      <AvatarImage src={user.image || 'images/avatar.jpg'} alt={user.name} />
                       <OnlineDot />
                     </AvatarContainer>
                     <UserInfoContainer>

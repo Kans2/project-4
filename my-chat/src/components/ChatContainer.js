@@ -4,7 +4,7 @@ import { format } from "date-fns";
 import ChatHeader from "../components/ChatHeader.js";
 import MessageInput from "./MessageInput.js";
 import MessageSkeleton from "./MessageSkeleton.js";
-import Navbar from '../components/Navbar.js';
+import { useAuthStore } from "../store/useAuthStore.js";
 
 const ChatContainer = () => {
   const {
@@ -14,7 +14,10 @@ const ChatContainer = () => {
     unsubscribeFromMessages,
     isMessagesLoading,
     selectedUser,
+    updateMessage,
   } = useChatStore();
+
+  const {socket} = useAuthStore();
 
   const messageEndRef = useRef(null);
   const [loggedInUserId, setLoggedInUserId] = useState(null);
@@ -44,9 +47,42 @@ const ChatContainer = () => {
     };
   }, [selectedUser?._id,getMessages,unsubscribeFromMessages,subscribeToMessages]);
 
+
+  
+
   useEffect(() => {
     messageEndRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages]);
+
+  useEffect(() => {
+    if (socket?.connected) {
+      socket.on('message updated', (updatedMessage) => {
+        updateMessage(updatedMessage);
+      });
+    }
+
+    return () => {
+      if (socket?.connected) {
+        socket.off('message updated');
+      }
+    };
+  }, [updateMessage, socket?.connected]);
+
+  useEffect(() => {
+    if (socket?.connected && loggedInUserId && selectedUser?._id) {
+      messages.forEach((message) => {
+        if (!message.seen && message.sender !== loggedInUserId) {
+          socket.emit('message seen', { messageId: message._id, userId: loggedInUserId });
+          // Optimistically update the local state
+          updateMessage({ ...message, seen: true });
+        }
+      });
+    }
+  }, [messages, loggedInUserId, updateMessage, socket?.connected, selectedUser?._id]);
+
+
+
+
 
   const formatMessageTime = (timestamp) => {
     try {

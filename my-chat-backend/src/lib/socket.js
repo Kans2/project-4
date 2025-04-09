@@ -9,7 +9,7 @@ const server = http.createServer(app);
 
 const io = new Server(server, {
   cors: {
-    origin: ["http://localhost:8081"], // Adjust as needed for your frontend
+    origin: '*', // Adjust as needed for your frontend
     methods: ["GET", "POST"],
   },
 });
@@ -65,6 +65,28 @@ io.on("connection", (socket) => {
       console.error("Error saving and emitting message:", error);
     }
   });
+    
+
+  socket.on('message seen', async ({ messageId, userId }) => {
+    try {
+      const updatedMessage = await Message.findByIdAndUpdate(
+        messageId,
+        { $set: { seen: true } },
+        { new: true }
+      ).populate('sender', 'name image');
+
+      if (updatedMessage) {
+        const senderSocketId = userSocketMap[updatedMessage.sender._id.toString()];
+        if (senderSocketId) {
+          io.to(senderSocketId).emit('message updated', updatedMessage);
+        }
+      }
+    } catch (error) {
+      console.error('Error marking message as seen:', error);
+    }
+  });
+
+
 
    
   // Typing Indicator

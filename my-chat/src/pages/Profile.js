@@ -2,6 +2,8 @@ import React, { useState, useEffect,useRef} from 'react';
 import { useNavigate } from 'react-router-dom';
 import axios from 'axios'; // Import axios for API requests
 import toast from 'react-hot-toast';
+import Navbar from '../components/Navbar.js';
+import Footer from '../components/Footer.js';
 
 import { FaCamera } from "react-icons/fa6";
 function Profile() {
@@ -113,20 +115,22 @@ function Profile() {
       2: 'Pending',
   };
 // ...
-    const handleLogout = ()=>{
-      localStorage.clear();
-      navigate('/login');
-    }
 
     return (
-      
+      <>
+       <div>
+        <Navbar/>
+       </div>
       <div className="profile-container">
       <h2>Profile</h2>
       <br></br>
       <p>Your Profile Information</p>
       <form onSubmit={handleSubmit} className="profile-form">
           <div className="profile-image-container">
-              <img src={profile.image || './avatar.jpg'} alt="Profile" className="profile-image" />
+              <img src={profile.image || '/images/avatar.jpg'} alt="Profile" className="profile-image"  onError={(e) => {
+    e.target.onerror = null; // Prevents infinite loop if fallback fails
+    e.target.src = '/images/avatar.jpg';
+  }}/>
               <div className="camera-icon" onClick={handleIconClick}>
                   <FaCamera/>
               </div>
@@ -163,7 +167,7 @@ function Profile() {
           </div>
           
           <button type="submit" className="save-btn">Save</button>
-          <button onClick={handleLogout}>Logout here</button>
+         
       </form>
  
 
@@ -189,7 +193,8 @@ function Profile() {
             )}
 
      </div>
-
+     <Footer/>
+  </>
   
 
     );

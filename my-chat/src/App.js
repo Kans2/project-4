@@ -13,6 +13,9 @@ import { useAuthStore } from './store/useAuthStore'; // Import your store
 
 console.log("App.js rendering...");
 
+// App.js or index.js
+
+
 function App() {
   const { authUser, checkAuth, isCheckingAuth, onlineUsers } = useAuthStore();
 
@@ -30,6 +33,7 @@ function App() {
     );
 
     return (
+
       <>
       <div>
         <Router>

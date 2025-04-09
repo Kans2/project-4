@@ -5,7 +5,7 @@ import {useNavigate} from 'react-router-dom';
 import {toast} from 'react-hot-toast';
 import styled from 'styled-components';
 import { FcGoogle } from 'react-icons/fc'; 
-
+import { useAuthStore } from '../store/useAuthStore';
 
 
 const GoogleButton = styled.button`
@@ -40,10 +40,13 @@ const GoogleButton = styled.button`
 
 
 export default function GoogleSignIn() {
-    const navigate = useNavigate();
+  const navigate = useNavigate();
 
     const responseGoogle = async (authResult) =>{
+    
+
         try {
+          
             if(authResult ['code']){
                 
                 const result = await googleAuth(authResult['code']);
@@ -55,14 +58,22 @@ export default function GoogleSignIn() {
                 const obj = {_id,email,name,image,token,CreatedAt,status};
 
                 localStorage.setItem('user-info',JSON.stringify(obj));
-                toast.success('Loggedin Succesfully');
-                navigate('/profile');
 
+                useAuthStore.getState().checkAuth(); // update Zustand store
+
+                navigate('/profile'); // navigate after state is synced
+                
+                toast.success('Login successfull');
+
+             
+                 
             }
         } catch (error) {
             console.log('Error while requsting google code:',error);
+            toast.error('try again');
 
         }
+       
     }
 
     const googleLogin = useGoogleLogin ({

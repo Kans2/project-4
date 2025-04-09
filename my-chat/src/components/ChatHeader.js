@@ -5,7 +5,7 @@ import  useChatStore  from '../store/useChatStore.js';
 //import { useAuthStore } from '../store/useAuthStore';
 import styled from 'styled-components';
 import { useAuthStore } from '../store/useAuthStore.js';
-
+import ThemeToggle from './ToogleTheme.js';
 
 const HeaderContainer = styled.div`
   width:100%;

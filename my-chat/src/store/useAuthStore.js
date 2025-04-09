@@ -85,6 +85,8 @@ export const useAuthStore = create((set, get) => ({
         messages: [...state.messages, newMessage],
       }));
     });
+    
+    
   },
 
   disconnectSocket: () => {

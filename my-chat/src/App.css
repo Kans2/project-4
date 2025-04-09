@@ -3,18 +3,42 @@
 @tailwind utilities;
 
 /* App.css */
-:root {
-  --primary-color: #f8f9fa; /* Default light background */
-  --text-color: #212529; /* Default dark text */
-  --accent-color: #007bff; /* Default blue accent */
+
+
+.footer{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+ 
+}
+.one{
+  margin-top:10px;
+}
+.footer p{
+  color: black;
+}
+.footer-icons .social-icons
+{
+   display: inline-block;
+   list-style: none;
+   padding:0px 10px;
+   margin-top:10px;
+}
+.social-icons a{
+  color: black;
+}
+.dark body {
+  background-color: #121212;
+  color: white;
 }
 
-body {
-  background-color: var(--primary-color);
-  color: var(--text-color);
-  transition: background-color 0.3s ease, color 0.3s ease; /* Smooth transitions */
+.footer-connect
+{
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
-
 /* Example for other components - adjust selectors as needed */
 .navbar {
   background-color: var(--primary-color);
@@ -25,15 +49,28 @@ body {
   color: var(--text-color);
 }
 
-/* You can also target specific elements based on the data-theme attribute */
-[data-theme='dark'] .navbar {
-  background-color: var(--primary-color); /* Will be #343a40 in dark mode */
-  border-bottom-color: #555;
+html.theme-light {
+  background-color: #fff;
+  color: #000;
+}
+html.theme-dark {
+  background-color: #121212;
+  color: #fff;
+}
+html.theme-space {
+  background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
+  color: #fff;
+}
+html.theme-sunset {
+  background: linear-gradient(to right, #ff7e5f, #feb47b);
+  color: #333;
 }
 
-[data-theme='dark'] .navbar a {
-  color: var(--text-color); /* Will be #f8f9fa in dark mode */
+body {
+  margin: 0;
+  transition: background 0.3s, color 0.3s;
 }
+
 
 /* Example for ChatContainer */
 .chat-container {

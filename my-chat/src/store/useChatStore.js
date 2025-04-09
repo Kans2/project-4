@@ -12,6 +12,17 @@ const useChatStore = create((set, get) => ({
     typingUsers: [],
 
 
+
+
+    updateMessage: (updatedMessage) => {
+        set((state) => ({
+          messages: state.messages.map((msg) =>
+            msg._id === updatedMessage._id ? updatedMessage : msg
+          ),
+        }));
+      },
+
+
    
 setTypingUser: (userId) => {
     set((state) => ({
@@ -117,6 +128,8 @@ removeTypingUser: (userId) => {
                 }));
             }
         });
+          
+          
     
         socket.on("user-typing", ({ senderId }) => {
             setTypingUser(senderId);
@@ -125,10 +138,8 @@ removeTypingUser: (userId) => {
         socket.on("user-stop-typing", ({ senderId }) => {
             removeTypingUser(senderId);
         });
-    },
-    
-      
-      unsubscribeFromMessages: () => {
+    },  
+     unsubscribeFromMessages: () => {
         const socket = useAuthStore.getState().socket;
         if (socket) {
           socket.off("receive-message");
