@@ -73,7 +73,7 @@ removeTypingUser: (userId) => {
                     Authorization: `Bearer ${token}`,
                 },
             });
-            console.log('getMessages: API response:', response.data);
+        
 
             set({ messages: response.data, isMessagesLoading: false });
         } catch (error) {

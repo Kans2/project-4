@@ -5,7 +5,6 @@ import { motion } from 'framer-motion';
 import GoogleSignIn from '../components/GoogleSignIn';
 
 
-console.log('Login page is rendering.....');
 const floatingEmojis = ['😀', '❤️', '👍', '😊', '💬'];
 
 

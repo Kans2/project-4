@@ -1,6 +1,6 @@
 import './App.css';
 import {BrowserRouter as Router,Routes,Route,Navigate} from 'react-router-dom';
-import RefreshHandler from './components/RefreshHandler.js';
+
 import LoginPage from './pages/LoginPage.js';
 import SettingsPage from './pages/Settings.js';
 import Chat from './pages/Chat.js';
@@ -11,7 +11,6 @@ import {Toaster} from 'react-hot-toast';
 import {Loader} from 'lucide-react';
 import { useAuthStore } from './store/useAuthStore'; // Import your store
 
-console.log("App.js rendering...");
 
 // App.js or index.js
 
@@ -19,7 +18,7 @@ console.log("App.js rendering...");
 function App() {
   const { authUser, checkAuth, isCheckingAuth, onlineUsers } = useAuthStore();
 
-  console.log({ onlineUsers });
+
 
   useEffect(() => {
     checkAuth();
