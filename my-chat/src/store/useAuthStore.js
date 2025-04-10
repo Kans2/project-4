@@ -63,7 +63,7 @@ export const useAuthStore = create((set, get) => ({
   connectSocket: (userId) => {
     if (!userId || get().socket?.connected) return;
 
-    const socket = ioClient('http://localhost:8080', {
+    const socket = ioClient('/', {
       query: {
         userId: userId, // Use the provided userId from localStorage
       },
