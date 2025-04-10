@@ -98,7 +98,7 @@ function Profile() {
                 },
             });
             toast.success('Profile Updated Sucessfully');
-            console.log('Profile updated successfully:', response.data);
+            console.log('Profile updated successfully:');
 
             navigate('/chat');
         } catch (error) {
