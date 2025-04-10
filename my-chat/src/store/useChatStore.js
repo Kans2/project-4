@@ -45,7 +45,7 @@ removeTypingUser: (userId) => {
             }
             const token = userInfo.token; // Extract the token
 
-            const response = await axios.get('http://localhost:8080/messages/users', {
+            const response = await axios.get('/messages/users', {
                 headers: {
                     Authorization: `Bearer ${token}`,
                 },
@@ -68,7 +68,7 @@ removeTypingUser: (userId) => {
             }
             const token = userInfo.token;
 
-            const response = await axios.get(`http://localhost:8080/messages/${userId}`, {
+            const response = await axios.get(`/messages/${userId}`, {
                 headers: {
                     Authorization: `Bearer ${token}`,
                 },
@@ -97,7 +97,7 @@ removeTypingUser: (userId) => {
             }
     
             const response = await axios.post(
-                `http://localhost:8080/messages/send/${selectedUser._id}`, // Use selectedUser._id
+                `/messages/send/${selectedUser._id}`, // Use selectedUser._id
                 messageData, // Pass messageData object
                 {
                     headers: {
