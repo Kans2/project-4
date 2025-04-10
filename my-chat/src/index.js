@@ -12,8 +12,7 @@ import  {GoogleOAuthProvider} from "@react-oauth/google";
 
 //import AuthProvider from './context/AuthProvider.js';
 
-
-console.log('indexjs rednering....'); 
+ 
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 
