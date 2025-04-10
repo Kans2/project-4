@@ -9,7 +9,7 @@ const server = http.createServer(app);
 
 const io = new Server(server, {
   cors: {
-    origin: '*', // Adjust as needed for your frontend
+    origin: "https://my-realtime-chatapp.onrender.com", // Adjust as needed for your frontend
     methods: ["GET", "POST"],
   },
 });
