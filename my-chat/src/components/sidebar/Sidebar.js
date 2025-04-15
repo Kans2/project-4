@@ -11,6 +11,7 @@ const SidebarContainer = styled.aside`
   @media (min-width: 1024px) {
     width:288px;
   }
+
   border-right: 1px solid #ddd;
   display: flex;
   flex-direction: column;

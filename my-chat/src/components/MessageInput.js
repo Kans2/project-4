@@ -26,6 +26,7 @@ const InputField = styled.input`
   border: 1px solid #ddd;
   border-radius: 4px;
   outline: none;
+  width:100%;
 `;
 
 const SendButton = styled.button`
